@@ -117,3 +117,7 @@ PostgreSQL 测试覆盖连接、schema、类型格式化、UPDATE/INSERT/DELETE 
 - Redis 目前仅支持明文 TCP，不支持 TLS；键列表最多 500 个；只支持字符串值编辑。
 - 未实现 SSH 隧道、自定义 SSL 证书、导入导出、结构设计等高级功能。
 - 少数特殊列类型（如 PostgreSQL 自定义类型）显示为 `<TYPE>`，也不支持内联编辑。
+
+## License
+
+本项目基于 [Apache License 2.0](./LICENSE) 发布。
