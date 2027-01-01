@@ -12,6 +12,13 @@ use editor::{
 };
 use gpui::{App, Bounds, KeyBinding, WindowBounds, WindowOptions, prelude::*, px, size};
 use gpui_platform::application;
+use std::sync::Arc;
+
+fn window_icon() -> Option<Arc<image::RgbaImage>> {
+    image::load_from_memory(include_bytes!("../assets/dbhub-256.png"))
+        .ok()
+        .map(|img| Arc::new(img.to_rgba8()))
+}
 
 fn bind_keys(cx: &mut App) {
     cx.bind_keys([
@@ -47,10 +54,14 @@ fn main() {
     application().run(|cx: &mut App| {
         bind_keys(cx);
 
+        cx.set_app_identity("dbhub", "DBHub");
+
         let bounds = Bounds::centered(None, size(px(1320.), px(840.)), cx);
         let opening = cx.open_window(
             WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
+                app_id: Some("dbhub".to_string()),
+                icon: window_icon(),
                 ..Default::default()
             },
             |_, cx| cx.new(DbHub::new),

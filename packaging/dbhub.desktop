@@ -10,3 +10,4 @@ Terminal=false
 Categories=Development;Database;
 Keywords=database;sql;sqlite;postgres;postgresql;mysql;mariadb;redis;
 StartupNotify=true
+StartupWMClass=dbhub
