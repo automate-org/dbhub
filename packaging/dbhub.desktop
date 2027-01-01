@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=DBHub
+Comment=Lightweight database client for SQLite, PostgreSQL, MySQL/MariaDB and Redis
+Comment[zh_CN]=轻量级 SQLite / PostgreSQL / MySQL / MariaDB / Redis 数据库客户端
+Exec=/home/wcb/bin/dbhub
+Icon=dbhub
+Terminal=false
+Categories=Development;Database;
+Keywords=database;sql;sqlite;postgres;postgresql;mysql;mariadb;redis;
+StartupNotify=true
