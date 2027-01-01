@@ -32,6 +32,42 @@ cargo run --release
 - 开发构建（`[profile.dev]`）把依赖 `opt-level` 设为 1 并关闭调试信息，首次编译只有 GPUI + sqlx 等必要依赖，不再包含 DuckDB C++、MongoDB、Oracle 等重型组件；冷编译约 3–4 分钟，增量编译只需数秒，debug 二进制约 58 MB。
 - 如需在本机进一步压榨运行时性能，可临时使用 `RUSTFLAGS="-C target-cpu=native" cargo build --release`（生成的二进制不再具有跨 CPU 可移植性）。
 
+## 安装到系统（桌面方式）
+
+Linux 下可用仓库自带的脚本一次完成「编译 + 安装二进制 + 图标 + 应用菜单项 + 桌面图标」：
+
+```bash
+# 构建 release 并安装（默认安装到 ~/bin/dbhub）
+./packaging/install-desktop.sh
+
+# 已构建过，只重新安装
+SKIP_BUILD=1 ./packaging/install-desktop.sh
+```
+
+脚本会执行以下操作：
+
+| 安装内容 | 目标路径 |
+| --- | --- |
+| 可执行文件 | `~/bin/dbhub` |
+| 应用图标（32/48/64/128/256 PNG 与 SVG） | `~/.local/share/icons/hicolor/<尺寸>/apps/dbhub.png`、`scalable/apps/dbhub.svg` |
+| 应用菜单项 | `~/.local/share/applications/dbhub.desktop` |
+| 桌面快捷方式 | `~/Desktop/dbhub.desktop`（标记为可信） |
+
+安装后会刷新桌面数据库、图标缓存与 KDE 的 sycoca 缓存，随后可从应用菜单或桌面图标启动 DBHub。
+
+可通过环境变量覆盖安装位置：
+
+```bash
+DBHUB_BIN_DIR=/usr/local/bin ./packaging/install-desktop.sh
+DBHUB_DESKTOP_DIR=~/桌面 ./packaging/install-desktop.sh
+```
+
+个性化说明：
+
+- 启动器模板为 `packaging/dbhub.desktop`，其中的 `Exec`、`Icon` 会被脚本替换为实际安装路径。
+- 启动器包含 `StartupWMClass=dbhub`，窗口创建时设置 `app_id = "dbhub"`，因此 Wayland 和 X11 下窗口图标、任务栏分组都能正确匹配；窗口图标同时内嵌了 256×256 PNG。
+- 若修改了桌面启动器后菜单图标未刷新，可手动执行 `kbuildsycoca6 --noincremental` 或注销后重新登录。
+
 ## 使用
 
 1. 点击侧边栏右上角 `+` 新建连接，选择 SQLite / PostgreSQL / MySQL / MariaDB / Redis。
@@ -88,6 +124,12 @@ src/
     mod.rs           SQL 连接池、schema、查询执行、结果格式化、编辑字面量
     sql.rs           SQL 语句切分
     redis.rs         轻量 RESP 客户端（SCAN / GET / SET / DEL / TYPE / TTL 等）
+assets/
+  dbhub.svg          源图标
+  dbhub-<尺寸>.png   32/48/64/128/256 多尺寸 PNG 图标（桌面与窗口图标）
+packaging/
+  dbhub.desktop      桌面启动器模板
+  install-desktop.sh 桌面安装脚本（二进制、图标、菜单项、桌面图标）
 ```
 
 ## 测试
